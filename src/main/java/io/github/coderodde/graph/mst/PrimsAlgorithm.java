@@ -2,9 +2,8 @@ package io.github.coderodde.graph.mst;
 
 import io.github.coderodde.graph.GraphEdge;
 import io.github.coderodde.graph.GraphNode;
-import java.util.ArrayDeque;
+import static io.github.coderodde.graph.GraphUtils.expand;
 import java.util.ArrayList;
-import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -18,9 +17,11 @@ import java.util.Set;
 /**
  * 
  */
-public final class PrimsMaximumSpanningTreeAlgorithm {
+public final class PrimsAlgorithm {
     
-    public List<GraphEdge> compute(List<GraphNode> nodeList) {
+    public static List<GraphEdge> 
+        computeMaximumSpanningTree(List<GraphNode> nodeList) {
+        
         if (Objects.requireNonNull(nodeList).isEmpty()) {
             return List.of();
         }
@@ -74,26 +75,8 @@ public final class PrimsMaximumSpanningTreeAlgorithm {
         
         return resultEdges;
     }
-    
-    private static List<GraphNode> expand(List<GraphNode> nodeList) {
-        Deque<GraphNode> frontier = new ArrayDeque<>(nodeList);
-        Set<GraphNode> visitedSet = new HashSet<>();
-        
-        while (!frontier.isEmpty()) {
-            GraphNode currentNode = frontier.removeFirst();
-            visitedSet.add(currentNode);
-            
-            for (GraphNode neighborNode : currentNode.getNeighbors()) {
-                if (!visitedSet.contains(neighborNode)) {
-                    frontier.addLast(neighborNode);
-                }
-            }
-        }
-        
-        return new ArrayList<>(visitedSet);
-    }
 
-    private GraphNode choose(List<GraphNode> fullGraphList) {
+    private static GraphNode choose(List<GraphNode> fullGraphList) {
         return fullGraphList.get(new Random().nextInt(fullGraphList.size()));
     }
     

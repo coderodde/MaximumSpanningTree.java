@@ -10,25 +10,25 @@ class PrimsMaximumSpanningTreeAlgorithmTest {
 
     private static final double DELTA = 1e-9;
 
-    private final PrimsMaximumSpanningTreeAlgorithm algorithm =
-            new PrimsMaximumSpanningTreeAlgorithm();
+    private final PrimsAlgorithm algorithm =
+            new PrimsAlgorithm();
 
     @Test
     void testEmptyGraph() {
-        assertTrue(algorithm.compute(List.of()).isEmpty());
+        assertTrue(algorithm.computeMaximumSpanningTree(List.of()).isEmpty());
     }
 
     @Test
     void testNullGraph() {
         assertThrows(NullPointerException.class,
-                     () -> algorithm.compute(null));
+                     () -> algorithm.computeMaximumSpanningTree(null));
     }
 
     @Test
     void testSingleNode() {
         GraphNode a = new GraphNode(0);
 
-        assertTrue(algorithm.compute(List.of(a)).isEmpty());
+        assertTrue(algorithm.computeMaximumSpanningTree(List.of(a)).isEmpty());
     }
 
     @Test
@@ -201,7 +201,7 @@ class PrimsMaximumSpanningTreeAlgorithmTest {
     private void assertTree(List<GraphNode> nodes,
                             int expectedEdgeCount,
                             double expectedWeight) {
-        List<GraphEdge> tree = algorithm.compute(nodes);
+        List<GraphEdge> tree = algorithm.computeMaximumSpanningTree(nodes);
 
         assertEquals(expectedEdgeCount, tree.size());
 
